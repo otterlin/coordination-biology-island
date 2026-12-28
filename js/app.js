@@ -1,3 +1,4 @@
+import { attachPapercraftMode } from './papercraft-3d.js?v=20261228-3';
 let THREE, OrbitControls;
 
 const $=s=>document.querySelector(s), root=document.documentElement;
@@ -569,6 +570,7 @@ function init3D(){
   host.addEventListener('pointerdown',scenePointer);
   host.addEventListener('pointermove',sceneHover);
   window.addEventListener('resize',resize);
+  attachPapercraftMode({THREE,scene,renderer,islandGroups:islandObjects,waterMesh:anim.water,lights:anim.lights,sceneWrapSelector:'.scene-wrap',toolbarSelector:'.toolbar',insertBeforeSelector:'#resetBtn',buttonClass:'',onToast:toast});
   animate();
 }
 
