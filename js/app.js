@@ -1,4 +1,4 @@
-import { attachPapercraftMode } from './papercraft-3d.js?v=20261228-3';
+import { attachPapercraftMode, buildOrigamiOtter3D } from './papercraft-3d.js?v=20261228-4';
 let THREE, OrbitControls;
 
 const $=s=>document.querySelector(s), root=document.documentElement;
@@ -656,14 +656,9 @@ function addOtterAndBoat(){
   const sail=meshOf(new THREE.ConeGeometry(.75,1.35,3),stdMat(0xfffbeb,{roughness:.8})); sail.position.set(.05,1.12,.15); sail.scale.set(.16,1,1); vessel.add(sail);
   const pennant=meshOf(new THREE.BoxGeometry(.05,.18,.38),stdMat(0xe46a5e)); pennant.position.set(0,1.82,-.38); vessel.add(pennant);
 
-  // Cute 3D Otter Captain standing on bow!
-  const otter=new THREE.Group();
-  const fur=stdMat(0x8f5a3d), belly=stdMat(0xd9a56b);
-  const body=meshOf(new THREE.SphereGeometry(.38,12,10),fur); body.scale.set(1.05,.95,.85); body.position.y=.48; otter.add(body);
-  const head=meshOf(new THREE.SphereGeometry(.32,12,10),fur); head.position.y=.94; otter.add(head);
-  const tummy=meshOf(new THREE.SphereGeometry(.22,10,8),belly); tummy.position.set(0,.5,.26); tummy.scale.set(1,.9,.4); otter.add(tummy);
-  [-.2,.2].forEach(ex=>{const ear=meshOf(new THREE.SphereGeometry(.09,8,6),fur); ear.position.set(ex,1.16,0); otter.add(ear);});
-  otter.position.set(0,.12,.45);
+  // Handcrafted 3D Folded Origami Teacher Otter Captain standing on bow!
+  const otter=buildOrigamiOtter3D(THREE,1.35);
+  otter.position.set(0,.22,.48);
   vessel.add(otter);
 
   vessel.userData={kind:'otter',islandId:data.islands[0].id,tour:true,path};

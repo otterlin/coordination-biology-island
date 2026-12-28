@@ -510,6 +510,7 @@ export function attachPapercraftMode(cfg) {
   if (!THREE || !scene) return null;
 
   injectPaperUICss();
+  upgradeOrigamiOtterMascots();
   const sfx = new PaperFlapAudio();
   const unlockOnce = () => sfx.unlock();
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
@@ -840,3 +841,257 @@ export function attachPapercraftMode(cfg) {
     replayFold: playPopupFoldAnimation,
   };
 }
+
+/* ---------- Handcrafted Origami Teacher Otter (2D SVG + 3D Folded Paper Model) ---------- */
+export function getOrigamiOtterSVG(cls = 'origami-otter-svg', headOnly = false) {
+  const vb = headOnly ? '36 28 168 128' : '12 24 206 248';
+  const tail = headOnly ? '' : `
+    <polygon points="154,218 208,196 198,236 150,240" fill="#8b5a40" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+    <polygon points="154,218 208,196 178,224" fill="#a87354" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="178,224 208,196 198,236" fill="#734832" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>`;
+  const body = headOnly ? '' : `
+    <polygon points="56,254 120,242 184,254 156,266 84,266" fill="#5a3a28" opacity="0.16"/>
+    <polygon points="74,150 120,138 166,150 184,244 120,254 56,244" fill="#2e8571" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="74,150 100,192 56,244" fill="#46a38d" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="166,150 184,244 140,192" fill="#216858" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="56,244 100,192 120,254" fill="#35947e" stroke="#5a3a28" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon points="184,244 140,192 120,254" fill="#1e5e4f" stroke="#5a3a28" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon points="100,150 120,144 140,150 144,228 120,242 96,228" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="100,150 120,186 96,228" fill="#fbf4e4" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="140,150 144,228 120,186" fill="#e6d3b1" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="84,148 106,152 100,188 76,172" fill="#256f5e" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="156,148 134,152 140,188 164,172" fill="#1b5447" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="120,156 104,149 107,164" fill="#c9614a" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,156 136,149 133,164" fill="#a44834" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,152 125,156 120,161 115,156" fill="#e5a93c" stroke="#5a3a28" stroke-width="1.6"/>
+    <g transform="translate(120,196)">
+      <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="#e5a93c" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="0,-16 5,-5 0,0 -5,-5" fill="#f5cf72"/>
+      <polygon points="16,0 5,5 0,0 5,-5" fill="#c78825"/>
+    </g>
+    <polygon points="74,154 44,186 58,208 88,184" fill="#9c674a" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="74,154 44,186 68,184" fill="#ba8563" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="166,154 196,186 182,208 152,184" fill="#7c4e37" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="166,154 196,186 172,184" fill="#966346" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="76,246 98,244 104,258 68,258" fill="#8b5a40" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="142,244 164,246 172,258 136,258" fill="#734832" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(18,176) rotate(-10)">
+      <polygon points="4,22 46,22 39,34 11,34" fill="#efe0c2" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="11,22 25,4 39,22" fill="#fbf6ea" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="25,4 39,22 25,22" fill="#dfccb0" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="25,22 46,22 39,34 25,34" fill="#d8c29a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>`;
+
+  return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="摺紙風格阿特老師" style="display:block;width:100%;height:100%;filter:drop-shadow(1px 3px 3px rgba(74,44,34,0.28))">${tail}${body}
+    <polygon points="62,84 44,72 48,54 66,48 82,56" fill="#8d5b40" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="48,54 66,48 64,66 44,72" fill="#a87354" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="64,66 76,58 64,78 52,70" fill="#deb08a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="178,84 196,72 192,54 174,48 158,56" fill="#734731" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="192,54 174,48 176,66 196,72" fill="#8d5b40" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="176,66 164,58 176,78 188,70" fill="#cca07a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="120,34 162,48 182,88 172,130 120,148 68,130 58,88 78,48" fill="#a87354" stroke="#5a3a28" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="120,34 78,48 120,76" fill="#c7926e" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,34 162,48 120,76" fill="#b37c5a" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="78,48 58,88 94,92 120,76" fill="#bd8764" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="162,48 182,88 146,92 120,76" fill="#8f5d42" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="58,88 68,130 96,124 94,92" fill="#a46e50" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="182,88 172,130 144,124 146,92" fill="#7c4e36" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,94 152,112 144,136 120,148 96,136 88,112" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="120,94 88,112 120,124" fill="#fbf5e8" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="120,94 152,112 120,124" fill="#ead8b7" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="88,112 96,136 120,148 120,124" fill="#f1e1c2" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="152,112 144,136 120,148 120,124" fill="#dec9a4" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+    <polyline points="62,86 79,50 119,36" fill="none" stroke="#fbf6ea" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+    <polygon points="109,106 131,106 120,118" fill="#4a2c1d" stroke="#361e13" stroke-width="1.5" stroke-linejoin="round"/>
+    <polyline points="108,128 120,134 132,128" fill="none" stroke="#5a3a28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="120" y1="118" x2="120" y2="133" stroke="#5a3a28" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="72" y1="114" x2="94" y2="117" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="74" y1="125" x2="95" y2="124" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="168" y1="114" x2="146" y2="117" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="166" y1="125" x2="145" y2="124" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="75,85 88,76 106,78 112,92 103,104 83,104 74,94" fill="#fbf6ea" fill-opacity="0.48" stroke="#3a2820" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="165,85 152,76 134,78 128,92 137,104 157,104 166,94" fill="#fbf6ea" fill-opacity="0.48" stroke="#3a2820" stroke-width="3.2" stroke-linejoin="round"/>
+    <line x1="112" y1="88" x2="128" y2="88" stroke="#3a2820" stroke-width="3.2"/>
+    <line x1="60" y1="88" x2="74" y2="89" stroke="#3a2820" stroke-width="2.8"/>
+    <line x1="180" y1="88" x2="166" y2="89" stroke="#3a2820" stroke-width="2.8"/>
+    <polygon points="94,85 100,91 94,97 88,91" fill="#321f17"/>
+    <polygon points="92,88 95,88 93,91" fill="#fbf6ea"/>
+    <polygon points="146,85 152,91 146,97 140,91" fill="#321f17"/>
+    <polygon points="144,88 147,88 145,91" fill="#fbf6ea"/>
+  </svg>`;
+}
+
+export function buildOrigamiOtter3D(THREE, scale = 1) {
+  const g = new THREE.Group();
+  g.name = 'origami-otter-3d';
+  const foldLineMat = new THREE.LineBasicMaterial({ color: 0x4a2c1d, transparent: true, opacity: 0.65 });
+  const piece = (geo, hex, roughness = 0.96) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: hex, roughness, metalness: 0.0, flatShading: true }));
+    m.castShadow = true;
+    m.receiveShadow = true;
+    try {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 16), foldLineMat);
+      e.userData.__isPaperEdge = true;
+      m.add(e);
+    } catch {}
+    return m;
+  };
+
+  // Faceted hexagonal origami explorer vest torso
+  const vest = piece(new THREE.CylinderGeometry(0.18, 0.28, 0.44, 6), 0x2e8571);
+  vest.position.y = 0.24;
+  g.add(vest);
+
+  // Cream origami shirt diamond panel + golden origami star badge
+  const shirt = piece(new THREE.ConeGeometry(0.13, 0.34, 4), 0xf5e7cc);
+  shirt.position.set(0, 0.26, 0.14);
+  shirt.rotation.x = Math.PI;
+  shirt.scale.set(0.95, 1, 0.45);
+  g.add(shirt);
+
+  const star = piece(new THREE.OctahedronGeometry(0.065, 0), 0xe5a93c);
+  star.position.set(0, 0.27, 0.22);
+  star.scale.set(1, 1, 0.35);
+  g.add(star);
+
+  // Terracotta origami bowtie
+  [-0.06, 0.06].forEach((bx) => {
+    const bow = piece(new THREE.ConeGeometry(0.048, 0.09, 3), 0xc9614a);
+    bow.position.set(bx, 0.43, 0.19);
+    bow.rotation.z = bx < 0 ? -Math.PI / 2 : Math.PI / 2;
+    g.add(bow);
+  });
+
+  // Faceted origami dodecahedron otter head
+  const head = piece(new THREE.DodecahedronGeometry(0.24, 0), 0xa87354);
+  head.position.set(0, 0.64, 0);
+  head.scale.set(1.06, 0.96, 0.96);
+  g.add(head);
+
+  // Folded pentagonal low side otter ears
+  [-0.22, 0.22].forEach((ex) => {
+    const ear = piece(new THREE.ConeGeometry(0.08, 0.12, 5), 0x8d5b40);
+    ear.position.set(ex, 0.77, -0.02);
+    ear.rotation.z = ex < 0 ? 0.58 : -0.58;
+    g.add(ear);
+  });
+
+  // Cream folded prism snout + dark chocolate pyramid nose
+  const snout = piece(new THREE.ConeGeometry(0.13, 0.14, 4), 0xf5e7cc);
+  snout.position.set(0, 0.58, 0.21);
+  snout.rotation.x = Math.PI / 2;
+  snout.rotation.z = Math.PI / 4;
+  g.add(snout);
+
+  const nose = piece(new THREE.ConeGeometry(0.042, 0.055, 3), 0x4a2c1d);
+  nose.position.set(0, 0.60, 0.28);
+  nose.rotation.x = Math.PI / 2;
+  g.add(nose);
+
+  // Hexagonal Origami Explorer Glasses (left + right ring + bridge)
+  [-0.095, 0.095].forEach((gx) => {
+    const rim = piece(new THREE.TorusGeometry(0.072, 0.016, 4, 6), 0x3a2820, 0.85);
+    rim.position.set(gx, 0.66, 0.22);
+    g.add(rim);
+    const lens = new THREE.Mesh(
+      new THREE.CircleGeometry(0.062, 6),
+      new THREE.MeshStandardMaterial({ color: 0xfbf6ea, transparent: true, opacity: 0.45, roughness: 0.6, side: THREE.DoubleSide })
+    );
+    lens.position.set(gx, 0.66, 0.222);
+    g.add(lens);
+  });
+  const bridge = piece(new THREE.BoxGeometry(0.06, 0.018, 0.018), 0x3a2820);
+  bridge.position.set(0, 0.665, 0.22);
+  g.add(bridge);
+
+  // Folded triangular flipper arms & rudder tail
+  [-0.26, 0.26].forEach((ax) => {
+    const arm = piece(new THREE.ConeGeometry(0.075, 0.24, 3), 0x9c674a);
+    arm.position.set(ax, 0.28, 0.04);
+    arm.rotation.z = ax < 0 ? 0.65 : -0.65;
+    g.add(arm);
+  });
+  const tail = piece(new THREE.ConeGeometry(0.11, 0.34, 4), 0x8b5a40);
+  tail.position.set(0, 0.14, -0.28);
+  tail.rotation.x = -1.15;
+  g.add(tail);
+
+  g.scale.setScalar(scale);
+  return g;
+}
+
+export function upgradeOrigamiOtterMascots() {
+  if (!document.getElementById('origami-otter-style')) {
+    const st = document.createElement('style');
+    st.id = 'origami-otter-style';
+    st.textContent = `
+      .brand .mascot.origami-ready, .otter-face.origami-ready, .encounter-icon.origami-ready {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        padding: 2px !important; overflow: visible !important;
+      }
+      .brand .mascot.origami-ready { width: 48px !important; height: 48px !important; }
+      .otter-face.origami-ready { width: 58px !important; height: 64px !important; background: transparent !important; }
+      .encounter-icon.origami-ready { width: 66px !important; height: 74px !important; background: transparent !important; }
+      .hero-copy .mascot.origami-ready { display: inline-flex; align-items: center; gap: 8px; }
+      .hero-copy .mascot.origami-ready .origami-badge-wrap { width: 52px; height: 58px; display: inline-block; }
+      #otter-walker.origami-ready {
+        width: 72px !important; height: auto !important; padding: 0 !important;
+        background: transparent !important; border: 0 !important;
+      }
+      #otter-walker.origami-ready .origami-walker-card {
+        width: 66px; height: 76px; display: block; margin: 0 auto;
+        animation: origamiBob 2.4s ease-in-out infinite;
+      }
+      @keyframes origamiBob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+      #photoCharacter.origami-ready {
+        background: transparent !important; border: 0 !important; box-shadow: none !important;
+        width: 126px !important; height: 152px !important; display: flex !important; align-items: flex-end; justify-content: center;
+      }
+      #photoCharacter.origami-ready > :not(.origami-otter-svg) { display: none !important; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  // 1. otter-ai-col hero bubble & encounter card
+  document.querySelectorAll('.otter-face').forEach((el) => {
+    if (!el.classList.contains('origami-ready')) {
+      el.classList.add('origami-ready');
+      el.innerHTML = getOrigamiOtterSVG('origami-otter-svg', false);
+    }
+  });
+  document.querySelectorAll('.encounter-icon').forEach((el) => {
+    if (!el.classList.contains('origami-ready')) {
+      el.classList.add('origami-ready');
+      el.innerHTML = getOrigamiOtterSVG('origami-otter-svg', false);
+    }
+  });
+
+  // 2. otter-ai-col walking character sprite on 3D canvas
+  const walker = document.getElementById('otter-walker');
+  if (walker && !walker.classList.contains('origami-ready')) {
+    walker.classList.add('origami-ready');
+    walker.innerHTML = `<span class="origami-walker-card">${getOrigamiOtterSVG('origami-otter-svg', false)}</span><span class="walker-name">摺紙阿特老師</span>`;
+  }
+
+  // 3. Transport / Homeostasis / Coordination topbar mascot & photo studio character
+  document.querySelectorAll('.brand .mascot').forEach((el) => {
+    if (!el.classList.contains('origami-ready')) {
+      el.classList.add('origami-ready');
+      el.innerHTML = getOrigamiOtterSVG('origami-otter-svg', true);
+    }
+  });
+  const photoChar = document.getElementById('photoCharacter');
+  if (photoChar && !photoChar.classList.contains('origami-ready')) {
+    photoChar.classList.add('origami-ready');
+    photoChar.insertAdjacentHTML('beforeend', getOrigamiOtterSVG('origami-otter-svg', false));
+  }
+
+  // 4. Nutrition island hero mascot
+  document.querySelectorAll('.hero-copy .mascot').forEach((el) => {
+    if (!el.classList.contains('origami-ready')) {
+      el.classList.add('origami-ready');
+      el.innerHTML = `<span class="origami-badge-wrap">${getOrigamiOtterSVG('origami-otter-svg', false)}</span><span>阿特</span>`;
+    }
+  });
+}
+
